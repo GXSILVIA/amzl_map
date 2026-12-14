@@ -1083,12 +1083,16 @@ def construir_mapa_html(res, gdf_cobertura, mostrar_anillos):
             var _lcOuter = document.querySelector('.leaflet-control-layers');
             if (_lcOuter && !document.getElementById('filtrosHeader')) {
                 var _header = document.createElement('div');
+                _lcOuter.style.background = 'rgba(255,255,255,0.45)';
+                _lcOuter.style.backdropFilter = 'blur(4px)';
+                _lcOuter.style.webkitBackdropFilter = 'blur(4px)';
+                _lcOuter.style.boxShadow = '0 2px 8px rgba(0,0,0,0.15)';
                 _header.id = 'filtrosHeader';
                 _header.style.cssText = 'font-weight:700; font-size:13px; color:#1e293b; ' +
                     'padding:2px 4px 8px 4px; display:flex; justify-content:space-between; ' +
                     'align-items:center; cursor:pointer; border-bottom:1px solid #e2e8f0; margin-bottom:4px;';
                 _header.innerHTML = '<span>Filtros</span>' +
-                    '<span id="filtrosToggleIcon" style="font-size:11px;color:#64748b;">▲</span>';
+                    '<span id="filtrosToggleIcon" style="font-size:11px;color:#64748b;">▼</span>';
                 _lcOuter.insertBefore(_header, _lcOuter.firstChild);
                 _header.addEventListener('click', function() {
                     var body = document.querySelector('.leaflet-control-layers-list');
@@ -1105,6 +1109,13 @@ def construir_mapa_html(res, gdf_cobertura, mostrar_anillos):
                         if (icon) icon.innerHTML = '▼';
                     }
                 });
+            }
+
+            // 🔽 Iniciar el cuadro de Filtros COLAPSADO (solo se ve el título).
+            var _bodyInit = document.querySelector('.leaflet-control-layers-list');
+            if (_bodyInit) {
+                _bodyInit.style.maxHeight = '0px';
+                _bodyInit.style.overflow = 'hidden';
             }
 
             // Iniciar el mapa directamente en modo "apilado" (click) en vez de hover.
