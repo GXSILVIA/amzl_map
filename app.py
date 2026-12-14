@@ -813,7 +813,7 @@ def construir_mapa_html(res, gdf_cobertura, mostrar_anillos):
             folium.Marker(
                 location=[anillos['centro_lat'], anillos['centro_lon']],
                 icon=folium.DivIcon(
-                    html=f'<div style="font-size:12px;font-weight:bold;color:#6b21a8;white-space:nowrap;pointer-events:none;background:rgba(255,255,255,0.85);padding:1px 5px;border-radius:4px;border:1px solid #6b21a8;transform:translate(-50%, 6px);">{str(nodo_key).upper()}</div>',
+                    html=f'<div style="font-size:12px;font-weight:bold;color:#6b21a8;white-space:nowrap;pointer-events:none;text-shadow:-1px -1px 0 #fff,1px -1px 0 #fff,-1px 1px 0 #fff,1px 1px 0 #fff,0 0 3px #fff;transform:translate(-50%, 6px);">{str(nodo_key).upper()}</div>',
                     icon_size=(0, 0),
                     icon_anchor=(0, 0)
                 )
@@ -1094,11 +1094,14 @@ def construir_mapa_html(res, gdf_cobertura, mostrar_anillos):
                     var body = document.querySelector('.leaflet-control-layers-list');
                     var icon = document.getElementById('filtrosToggleIcon');
                     if (!body) return;
-                    if (body.style.display === 'none') {
-                        body.style.display = '';
+                    var oculto = body.style.maxHeight === '0px';
+                    if (oculto) {
+                        body.style.maxHeight = '';
+                        body.style.overflow = '';
                         if (icon) icon.innerHTML = '▲';
                     } else {
-                        body.style.display = 'none';
+                        body.style.maxHeight = '0px';
+                        body.style.overflow = 'hidden';
                         if (icon) icon.innerHTML = '▼';
                     }
                 });
